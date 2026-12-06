@@ -1,7 +1,13 @@
 # pdm-4ch status
 
-Updated: 2026-11-24 (`/validate` and `/emc` on the new layout: no findings; decision 239: validator V1 fixed, C10 moved to U5, board rerouted, package rebuilt; `docs/reviews/2026-11-23-validate-pdm-4ch.md`; footprint check against JLCPCB: `docs/reviews/2026-11-21-footprints-pdm-4ch.md`; decision 238: RIS → Vishay CRCW-HP C844867, decision 235 done; decisions 230–236: firmware rulings, RIS hardware cover, ARCHITECTURE sync; decision 226: test pads; decision 225: validator V1 fixed, no via on SMD pads; decision 224: silkscreen done; decision 223: EMC E22/E23 fixed, E25 report in the build; decision
+Updated: 2026-12-06 (showcase artifact and README preview refreshed; `/validate` and `/emc` on the new layout: no findings; decision 239: validator V1 fixed, C10 moved to U5, board rerouted, package rebuilt; `docs/reviews/2026-11-23-validate-pdm-4ch.md`; footprint check against JLCPCB: `docs/reviews/2026-11-21-footprints-pdm-4ch.md`; decision 238: RIS → Vishay CRCW-HP C844867, decision 235 done; decisions 230–236: firmware rulings, RIS hardware cover, ARCHITECTURE sync; decision 226: test pads; decision 225: validator V1 fixed, no via on SMD pads; decision 224: silkscreen done; decision 223: EMC E22/E23 fixed, E25 report in the build; decision
 222: U30 → LM74502H-Q1; decision 221: PWM rating, confirmed by 234)
+
+**2026-11-24/12-06 (owner – interactive): showcase and README image refreshed** from the decision 239 board. The
+showcase artifact (version 9) has a new GLB export (command in the 2026-11-17 entry below) and two status lines changed;
+not checked in a browser. README image: `kicad-cli pcb render --quality high --background transparent --perspective
+--floor --rotate '-52,0,-24' --zoom 0.85 -w 2400 -h 1350`, set on the old dark radial gradient (centre RGB 34,43,38 to
+corner 28,34,32) and saved as JPEG. Redo both after any layout change.
 
 **2026-11-24 (`/validate pdm-4ch`, `/emc pdm-4ch` on the decision 239 layout, owner: "record"): both 0 CRITICAL,
 0 MAJOR, 0 MINOR**, no new layout rule (`docs/reviews/2026-11-24-validate-pdm-4ch.md`, `2026-11-24-emc-pdm-4ch.md`). No
