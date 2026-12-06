@@ -27,6 +27,7 @@ reviewed the board and this record (CLAUDE.md rule 7).
 | Panel switches, LEDs and a 10-pole plug wired as a test panel | section 6 |
 | A known NMEA 2000 device and a powered, terminated backbone | section 8 |
 | Surface thermometer or thermocouple, if one is at hand (not in the recorded gear) | section 9 |
+| ESD simulator (gun) to IEC 61000-4-2, 2–8 kV (not in the recorded gear: lab session, borrowed or bought) | section 10, ESD |
 
 Connector pins (netlist):
 
@@ -205,8 +206,25 @@ printed enclosure if it exists, 30 min.
 - **VHF exposure (EMC E22, if not fixed in layout before the order):** a handheld VHF at 1 W and then 5 W keyed next to
   a 2–5 m panel cable on J5: LED1 must not flicker or change brightness compared with LED2–LED4; switch inputs must not
   change state. Same with the radio next to the outputs and the battery leads.
-- **ESD (EMC E23):** no ESD gun in the recorded gear; if one can be borrowed, contact discharge on J4 CANH and CANL, then
-  repeat section 8.3.
+- **ESD (decision 240, EMC E23) – last test, on the board that will not be installed** (ESD can leave hidden damage).
+  Needs an ESD simulator; done at the pre-compliance scan. Before the test, check the level against the ESD clause of
+  IEC 60945 (6 kV contact / 8 kV air was recalled, not read).
+  - Setup: board powered from a battery on J10, loads on J11, test panel on J5 through a 2–5 m cable, J4 on the
+    backbone with the other NMEA 2000 device, bring-up firmware running and sending frames. Gun return lead on battery
+    negative, or as the lab's setup has it.
+  - Steps: contact 2, 4, 6 kV; air 2, 4, 8 kV; both polarities; 10 single discharges per point, at least 1 s apart
+    (usual IEC 61000-4-2 practice, recalled; follow the lab's procedure if it differs). Whole run once with all
+    outputs on and once with all off.
+  - Points: J3 USB-C shell (contact); J5 at the far end of the panel cable (switch terminals and LED leads) and at
+    the plug screws; J11 output screws; J10 battery screws; J4 screws, CANH and CANL included (contact and air).
+    Pin strikes go beyond the standard, on purpose.
+  - Pass at every step: no output changes state (scope or lamp on each output), no reset that needs a power cycle,
+    no latch-up (supply current back to its value before the strike), frames still pass both ways without touching
+    the board (section 8.3). A reset the board recovers from by itself is recorded, with the level and point.
+  - Afterwards: repeat sections 5–8 briefly (rails, panel inputs, each output, NMEA 2000) and USB flashing; compare
+    the idle current with the value before the test. Record the highest level passed per point. A failure at J3
+    reopens the USB ESD part (H5VL10B → a USBLC6-2 type, decision 31).
+  - Results go into a dated report in `docs/reviews/`.
 
 ## 11. After the tests
 
@@ -239,4 +257,5 @@ printed enclosure if it exists, 30 min.
 | 8 CAN: isolation, NET-S current, frames |  |  |  |
 | 9 16 A, 30 min: temperatures, drops |  |  |  |
 | 10 T-0118 / T-0129 / T-0161 / VHF / ESD |  |  |  |
+| 10 ESD (decision 240): highest level passed per point (J3, J5 far end, J5 plug, J11, J10, J4), contact / air |  |  |  |
 | Reviewed by a competent person (name, date) |  |  |  |

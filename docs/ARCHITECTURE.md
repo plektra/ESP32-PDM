@@ -54,7 +54,9 @@ Channel drive pins must stay on RTC GPIOs (IO0–IO21) for output hold through d
    exception is a PROFET output (pdm-4ch J11). It is protected through the switch itself: positive surges through
    its body diode to VS and the input TVS D30 at J10 (with wide VS copper to D30), negative surges by its own clamp
    (VS − VDS(AZ)). It keeps a DNP SMAJ30CA footprint to GND at the connector. Every other external line, including
-   the HC2 outputs, has its own TVS at the connector (decision 27).
+   the HC2 outputs, has its own TVS at the connector (decision 27). ESD target for every external connector: 6 kV contact
+   and 8 kV air (IEC 61000-4-2 level 3) with no damage, no output changing state, no latch-up and the node back on the
+   bus by itself; shown by one test on the first prototypes, not by design alone (decision 240).
 5. Parts: JLCPCB basic/preferred where one fits; pinouts, footprints and limits verified in the datasheet, never invented (decision 2).
 6. No conductive path from the circuit to the mounting surface or hull (decision 11).
 7. Load dump is a system-level responsibility; the README says so (decision 12).
