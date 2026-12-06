@@ -1,6 +1,6 @@
 # Continue from here
 
-Project-level handoff: which board is where and what to do next. Updated: 2026-11-23 (decisions 215–239).
+Project-level handoff: which board is where and what to do next. Updated: 2026-12-06 (decisions 215–240).
 
 ## Boards
 
@@ -39,7 +39,8 @@ Steps 1–3 are done, including the fix rounds; `/cost system deep` was re-run o
 
 ## Waiting on the owner
 
-- No **[proposed]** decisions. Decision 20: the Signal K acknowledge/mute part is open until SensESP is in (decision 230).
+- **[proposed]** decision 240: ESD immunity target (6 kV contact / 8 kV air), a pass criterion without output state changes, test points and one ESD test at the pre-compliance scan (amends decision 28). Documents only; it does not hold the pdm-4ch order. Confirm, change or drop it.
+- Decision 20: the Signal K acknowledge/mute part is open until SensESP is in (decision 230).
 - Connector checks of decision 98 on the first assembled boards, not before the order (decision 127). Re-check connector stock before ordering.
 - Prototype bring-up and validation: `hardware/pdm-4ch/bring-up.md` (order, pass criteria, record sheet; MicroPython as
   bring-up firmware until `/system firmware`).

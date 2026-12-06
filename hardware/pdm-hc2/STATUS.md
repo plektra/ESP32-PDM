@@ -1,6 +1,8 @@
 # pdm-hc2 status
 
-Updated: 2026-11-21 (decisions 230–236: firmware rulings, ARCHITECTURE sync; decision 226: test pads TP70–TP72 in the shared `can` sheet)
+Updated: 2026-12-06 (decision 240 **[proposed]**: ESD immunity target and test; decisions 230–236: firmware rulings, ARCHITECTURE sync; decision 226: test pads TP70–TP72 in the shared `can` sheet)
+
+**2026-12-06 (`/system`, decision 240 **[proposed]**, documents only):** ESD immunity target and test proposed for both boards (6 kV contact / 8 kV air, no output state change, test at the pre-compliance scan). No schematic change. Follow-up in "For /system".
 
 **2026-11-21 (`/system firmware`, decisions 230–236, no schematic change):** the firmware rulings (stack, fault behaviour, NMEA 2000 messages with bus alerts, Active + OTA, PWM) apply to pdm-hc2 when its firmware is written; IO12/IO13 handling as in the pdm-4ch draft. Board outline (100 × 75 mm, holes 4 mm from the edges, 92 mm rail-side) and layout rules 13–17 are in ARCHITECTURE (236); lay out to them.
 
@@ -239,6 +241,8 @@ R71/R72 go between D9 and U5 (D9 at J4).
   silkscreen and to the KiCad title-block comments.
 
 ## For /system
+
+- Decision 240 **[proposed]** (ESD target and test): if confirmed, the HC2 prototypes get the same ESD test as pdm-4ch, with the J11 output TVS D103/D203 and the J10 input as HC2-specific points; add it to the HC2 bring-up plan when that is written.
 
 - T-0072/T-0055: J10 is keyed (decision 98); the board label carries the reverse-battery warning and the external-breaker requirement (≤ 15–18 A per output).
 - pdm-hc2 firmware (after the pdm-4ch draft; decisions 230–233 apply; no PWM until the gate slew is measured, 234). T-0072/T-0053: **firmware soft fuse** on IMON for each HC2 output (`/system firmware`): alarm and switch-off above the

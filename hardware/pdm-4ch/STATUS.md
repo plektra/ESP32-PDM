@@ -3,6 +3,8 @@
 Updated: 2026-12-06 (showcase artifact and README preview refreshed; `/validate` and `/emc` on the new layout: no findings; decision 239: validator V1 fixed, C10 moved to U5, board rerouted, package rebuilt; `docs/reviews/2026-11-23-validate-pdm-4ch.md`; footprint check against JLCPCB: `docs/reviews/2026-11-21-footprints-pdm-4ch.md`; decision 238: RIS → Vishay CRCW-HP C844867, decision 235 done; decisions 230–236: firmware rulings, RIS hardware cover, ARCHITECTURE sync; decision 226: test pads; decision 225: validator V1 fixed, no via on SMD pads; decision 224: silkscreen done; decision 223: EMC E22/E23 fixed, E25 report in the build; decision
 222: U30 → LM74502H-Q1; decision 221: PWM rating, confirmed by 234)
 
+**2026-12-06 (`/system`, decision 240 **[proposed]**, documents only):** ESD immunity target and test proposed (6 kV contact / 8 kV air, no output state change, test at the pre-compliance scan). No schematic, layout or BOM change; the order package is untouched. Follow-up in "For /system".
+
 **2026-11-24/12-06 (owner – interactive): showcase and README image refreshed** from the decision 239 board. The
 showcase artifact (version 9) has a new GLB export (command in the 2026-11-17 entry below) and two status lines changed;
 not checked in a browser. README image: `kicad-cli pcb render --quality high --background transparent --perspective
@@ -288,6 +290,8 @@ footprint before FL1 is ever fitted (T-0067).
   Requests are drafted in `docs/reviews/2026-11-18-rohs-reach-requests-pdm-4ch.md` for the owner to send through LCSC (the one to ST is optional, R2 is closed).
 
 ## For /system
+
+- Decision 240 **[proposed]** (ESD target and test). When the owner confirms it: rewrite the ESD item in `bring-up.md` §10 (now only J4 CANH/CANL, EMC E23) with the level, pass criterion and test points of the decision, add the ESD simulator to the gear table, and add the target to `docs/ARCHITECTURE.md` (invariant 4 or a test section). Check the IEC 60945 ESD clause before the test.
 
 - Validator V1 of 2026-11-23: C10 on the shared `can` sheet is U5's VCC1 bypass. Place it at U5 pins 1/4 on pdm-hc2
   too when its layout starts; consider a layout rule for it in `docs/ARCHITECTURE.md`.
